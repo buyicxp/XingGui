@@ -1,0 +1,70 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="studio" content="__TOKEN__"><title>星轨歌词 · 圣诞树工坊</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css"><script defer src="scene.js"></script><script defer src="app.js"></script></head>
+<body><header><div class="brand"><img src="icon.svg" alt=""><b>星轨歌词</b><span>圣诞树工坊</span></div>
+<nav><button id="open" data-i="folder">打开工程</button><button id="save" data-i="save">保存工程</button><button id="export" class="primary" data-i="download">导出 HTML</button></nav></header>
+<main><section id="preview">
+<div id="sky"><canvas id="tree" aria-label="旋转的三维歌词圣诞树，拖动旋转，滚轮缩放"></canvas>
+<div class="skytools"><span id="mode"><i></i>示例预览</span><div><button id="gift" data-i="gift">预览开场</button><button id="reset" title="还原视角" data-i="rotate"></button><button id="full" title="全屏预览" data-i="full"></button></div></div>
+<div id="waiting" hidden><img src="icon.svg" alt=""><b>等待歌词</b><span>完成识别或导入歌词后，圣诞树将在这里出现</span></div>
+</div>
+<footer><div class="track"><img id="art" alt=""><div><b id="name"></b><small id="artist"></small></div></div>
+<div class="transport"><button id="prev" data-i="prev" title="上一句"></button><button id="play" title="播放或暂停（空格）"></button><button id="next" data-i="next" title="下一句"></button></div>
+<div class="timeline"><time id="now">00:00</time><input id="seek" type="range" min="0" step=".01" max="1" value="0" aria-label="播放进度"><time id="end">00:00</time></div>
+<div class="volume"><button id="mute" data-i="sound" title="静音"></button><input id="volume" type="range" min="0" max="1" step=".01" value=".8" aria-label="音量"></div>
+</footer></section>
+<aside><div class="tabs"><button data-tab="music" class="chosen" data-i="note">音乐与歌词</button><button data-tab="look" data-i="palette">外观</button><button data-tab="present" data-i="gift">礼物</button></div>
+<div id="music" class="tab"><div class="scroll">
+<div class="head"><h2>导入音乐</h2><button id="demo" class="link" hidden>恢复示例</button></div>
+<div id="offline" role="status" hidden></div>
+<button id="drop"><span class="dropicon" data-i="upload"></span><strong id="dropLabel">点击选择或拖入音乐</strong><small id="dropHint">MP3、WAV、FLAC · 最大 120 MB</small></button>
+<div id="source">
+<h2>歌词来源</h2>
+<div class="segments"><button data-src="ai" class="chosen" data-i="spark">AI 识别</button><button data-src="file" data-i="file">歌词文件</button><button data-src="text" data-i="paste">粘贴歌词</button></div>
+<div id="lyricfile" hidden><button id="pickLyric" data-i="upload">选择 LRC / TXT 文件</button></div>
+<div id="lyricarea" hidden><textarea id="text" rows="5" placeholder="每行一句，支持带时间戳的 LRC 或纯文本歌词"></textarea><small id="format"></small></div>
+<div id="ai">
+<label class="row">演唱语言<select id="lang"><option value="zh">中文</option><option value="">自动检测</option><option value="en">英语</option><option value="ja">日语</option><option value="ko">韩语</option><option value="fr">法语</option><option value="es">西班牙语</option></select></label>
+<label class="row"><span>人声分离 <small>减少伴奏干扰</small></span><input class="switch" type="checkbox" id="vocal" checked></label>
+</div>
+<div id="note" class="tip"><span data-i="info"></span><span id="sourceTip">AI 可能听错歌词或漏掉部分句子，生成后可以逐句校对。</span></div>
+<button id="backEdit" class="link" hidden>返回已生成的歌词</button>
+</div>
+<div id="editor" hidden><div class="head"><h2 id="qty">歌词校对</h2><button class="link" id="restart">更换歌词</button></div>
+<div class="smalltools"><button id="earlier">− 0.2s</button><button id="later">+ 0.2s</button><button id="add" data-i="plus">插入行</button><button id="lrc">存为 LRC</button></div>
+<p id="accuracy"></p><small>点击时间跳转，双击时间可修改。右侧时钟同步到当前播放位置。</small>
+<div id="lines"></div></div>
+<div id="run" hidden><h2 id="runTitle"></h2><progress value="0" max="100"></progress><p>正在本机处理，请保持窗口打开。长歌曲可能需要几分钟。</p><button id="cancel">取消识别</button></div>
+</div>
+<div id="bottom"><button id="generate" class="primary wide" data-i="spark">生成歌词圣诞树</button><small class="privacy" data-i="lock">本地离线处理，音频不会上传</small></div>
+</div>
+<div id="look" class="tab scroll" hidden>
+<h2>色彩主题</h2><div id="themes"><button data-theme="0"><i></i>冰川蓝</button><button data-theme="1"><i></i>樱花粉</button><button data-theme="2"><i></i>极光绿</button><button data-theme="3"><i></i>暖金色</button></div>
+<h2>歌词样式</h2>
+<label class="row">字体<select id="font"><option value="sans">现代黑体</option><option value="serif">经典宋体</option></select></label>
+<label class="row">大小<input type="range" id="size" min=".55" max="1.45" step=".05"><output></output></label>
+<label class="row">旋转速度<input type="range" id="speed" min="-2" max="3" step=".1"><output></output></label>
+<label class="row">高亮当前句<input class="switch" type="checkbox" id="highlight"></label>
+<h2>氛围</h2>
+<label class="row">粒子密度<input type="range" id="density" min="0" max="1" step=".05"><output></output></label>
+<label class="row">极光<input class="switch" type="checkbox" id="aurora"></label>
+<label class="row">飘雪<input class="switch" type="checkbox" id="snow"></label>
+<button id="defaults" class="wide" data-i="rotate">重置外观</button>
+</div>
+<div id="present" class="tab scroll" hidden>
+<h2>礼物开场</h2>
+<label class="row">打开礼盒动画<input class="switch" type="checkbox" id="intro"></label>
+<small>收礼人点击后，音乐和开场动画一起开始。</small>
+<div class="photo"><img id="photo" alt=""><div><button id="photoPick" data-i="upload">添加照片</button><button id="clearPhoto" class="link">移除照片</button></div></div>
+<label class="field">收礼人<input type="text" id="to" placeholder="写下对方的名字" maxlength="18"></label>
+<label class="field">祝福语<textarea rows="3" id="wish" placeholder="愿所有的美好都如期而至" maxlength="54"></textarea></label>
+<label class="field">落款<input id="from" type="text" maxlength="18" placeholder="你的名字"></label>
+<button id="seeGift" class="wide" data-i="gift">预览礼物</button>
+<h2>播放范围</h2><label class="row">开始与结束（秒）<input id="start" type="number" min="0" step=".1"><input id="stop" type="number" min="0" step=".1"></label>
+<small>仅限制播放区间，导出的文件仍包含完整音频与全部歌词。</small>
+</div></aside></main>
+<input type="file" hidden id="songFile" accept=".mp3,.wav,.flac"><input id="lyricFile" type="file" hidden accept=".lrc,.txt"><input id="imageFile" type="file" hidden accept="image/png,image/jpeg,image/webp"><input id="projectFile" type="file" hidden accept=".star,.json">
+<audio id="audio" preload="auto"></audio>
+<dialog id="modal"><div class="head"><h2>导出音乐礼物</h2><button id="close" data-i="close"></button></div><p id="summary"></p>
+<label class="field">文件名<input id="filename" type="text" maxlength="80"></label>
+<div id="ratio" class="segments"><button class="chosen" data-ratio="auto">自适应</button><button data-ratio="portrait">竖屏 9∶16</button><button data-ratio="wide">横屏 16∶9</button></div>
+<small>单个 HTML 文件，内含完整音频、歌词和动画。请确认有权使用及分享这些内容。建议用系统浏览器打开。</small><button class="wide primary" id="download" data-i="download">保存离线 HTML</button></dialog>
+<div id="toast" role="status" hidden></div></body></html>

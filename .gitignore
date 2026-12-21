@@ -1,0 +1,26 @@
+# 模型与运行时体积过大，不纳入仓库。获取方式见 README「运行源码」。
+app/models/
+app/runtime/
+
+# 发布的二进制产物
+星轨歌词.exe
+星轨歌词-Windows免安装版.zip
+
+# 预览视频与过程概念图（README 用图见 docs/）
+*.mp4
+歌词树-*.png
+app/__pycache__/
+*.pyc
+
+# 本地运行日志与临时文件
+app/运行记录.log
+*.log
+.work/
+
+# 系统与编辑器
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+歌词树*概念图.png

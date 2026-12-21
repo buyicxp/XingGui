@@ -1,0 +1,29 @@
+本地运行组件
+Windows 启动器源码见 launcher.cs。本机服务见 studio.py，识别及文字匹配见 engine.py。
+ui 目录包含交互界面、Canvas 三维投影动画和离线 HTML 导出程序。
+演示配乐与祝福诗句为本项目创作，制作时未将参考视频或其音轨打包。
+
+Python 3.11.9 Embedded
+https://www.python.org/downloads/release/python-3119/
+runtime/LICENSE.txt
+
+Whisper small · OpenAI / SYSTRAN 转换权重
+https://github.com/openai/whisper
+https://huggingface.co/Systran/faster-whisper-small
+https://github.com/SYSTRAN/faster-whisper
+https://github.com/OpenNMT/CTranslate2
+
+人声分离模型 UVR-MDX-NET-Voc_FT
+https://github.com/k2-fsa/sherpa-onnx/releases/tag/source-separation-models
+https://github.com/TRvlvr/model_repo/releases
+https://github.com/microsoft/onnxruntime
+
+音频、元数据和中文转换
+https://github.com/PyAV-Org/PyAV
+https://ffmpeg.org/
+https://github.com/quodlibet/mutagen
+https://github.com/yichen0831/opencc-python
+
+运行库依赖版本与随包协议在 runtime/Lib/site-packages 下各包 .dist-info 目录。
+如需对外再分发软件及模型，请另行核对各组件和模型的许可、声明与源代码提供要求。
+用户导出的音乐 HTML 不包含推理模型、Python 或上述音频处理工具。
