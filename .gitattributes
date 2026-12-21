@@ -1,0 +1,14 @@
+# 离线示例与演示音频不计入语言统计
+星轨示例.html       linguist-documentation
+app/ui/demo-data.js linguist-vendored
+app/ui/demo.mp3     binary
+docs/*              linguist-documentation
+
+# 文本文件统一使用 LF
+*.py   text eol=lf
+*.js   text eol=lf
+*.css  text eol=lf
+*.html text eol=lf
+*.md   text eol=lf
+*.txt  text eol=lf
+*.cs   text eol=lf

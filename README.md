@@ -21,7 +21,7 @@
 ## 目录
 
 ```
-星轨歌词.exe          Windows 启动器（C#，源码见 app/launcher.cs）
+app/launcher.cs       Windows 启动器源码（编译为 星轨歌词.exe，需与 app 目录同级）
 app/studio.py         本机临时服务：静态资源、/inspect、/recognize、/status
 app/engine.py         音频解码、人声分离、听写、歌词对齐
 app/ui/scene.js       Canvas 三维螺旋渲染器（桌面版与导出页共用同一份代码）
